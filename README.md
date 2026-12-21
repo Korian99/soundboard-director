@@ -12,3 +12,32 @@ An offline soundboard for theatre directors where every sound stays in time ("in
 ## Status
 
 Early prototype, work in progress. A native Android version (Kotlin + Oboe) is planned later, so the audio engine is kept separate from the UI.
+
+## Run it locally
+
+Any static file server works (a service worker needs `http://localhost` or HTTPS, not `file://`):
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000 and press **Load demo scheme**.
+
+## How it keeps time
+
+- The bar length is rounded to a whole number of samples at the device sample rate, and every loop is padded or trimmed to an exact whole number of bars (with a warning if it was more than 2% off). Loops of 1, 2 or 3 bars therefore stay sample-aligned forever.
+- Pressing Play starts every loop at the same instant, muted. Pads only fade their volume in or out (15 ms), ending exactly on the next bar or beat, so the downbeat is never cut.
+- One-shots start a new sound on the next bar or beat (or instantly).
+- Hold mode: the sound is scheduled on press and stops immediately on release. Toggle one-shots: a second press stops the sound.
+- A loop pressed while stopped is armed and comes in on the first downbeat after Play. One-shots pressed while stopped play instantly.
+- Pressing a pending pad again cancels its pending change.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `js/engine/` | Audio only, no DOM: `engine.js` (transport, pads, quantize), `fit.js` (fit loops to bars), `wav.js`, `demo.js` (demo synthesis). This is what gets ported to Oboe. |
+| `js/storage/db.js` | IndexedDB: schemes and audio files. |
+| `js/ui/` | Screens: `perform.js`, `editor.js`, and `i18n.js` (all text in one place). |
+| `js/app.js` | App shell, screens, scheme list, service worker registration. |
+| `sw.js` | Offline cache. Bump `VERSION` when files change. |

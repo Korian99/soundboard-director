@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#14161c">
+  <meta name="description" content="An offline soundboard where every sound stays in time.">
+  <title>Soundboard Director</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 data-i18n="appName">Soundboard Director</h1>
+  </header>
+
+  <main>
+    <!-- Scheme list -->
+    <section id="screen-schemes" class="screen">
+      <div class="row actions">
+        <button id="new-scheme" class="primary" data-i18n="newScheme">New scheme</button>
+        <button id="load-demo" data-i18n="loadDemo">Load demo scheme</button>
+      </div>
+      <h2 data-i18n="schemes">Schemes</h2>
+      <p id="no-schemes" class="muted" data-i18n="noSchemes" hidden></p>
+      <ul id="scheme-list" class="scheme-list"></ul>
+    </section>
+
+    <!-- Scheme editor -->
+    <section id="screen-editor" class="screen" hidden>
+      <div class="row actions">
+        <button id="editor-cancel" data-i18n="cancel">Cancel</button>
+        <button id="editor-save" class="primary" data-i18n="save">Save</button>
+      </div>
+      <div class="fields">
+        <label><span data-i18n="name">Name</span>
+          <input id="scheme-name" type="text" maxlength="60" autocomplete="off"></label>
+        <label><span data-i18n="bpm">BPM</span>
+          <input id="scheme-bpm" type="number" min="20" max="300" step="0.1" inputmode="decimal"></label>
+        <label><span data-i18n="beatsPerBar">Beats per bar</span>
+          <input id="scheme-bpb" type="number" min="1" max="16" step="1" inputmode="numeric"></label>
+      </div>
+      <p id="editor-error" class="error" role="alert" hidden></p>
+      <div class="row between">
+        <h2 data-i18n="pads">Pads</h2>
+        <button id="add-sounds" class="primary" data-i18n="addSounds">Add sounds</button>
+      </div>
+      <p class="tip" data-i18n="formatTip"></p>
+      <div id="editor-notices"></div>
+      <p id="no-pads" class="muted" data-i18n="noPads" hidden></p>
+      <ol id="pad-editor-list" class="pad-editor-list"></ol>
+      <input id="file-add" type="file" accept="audio/*,.wav,.flac,.mp3,.ogg,.m4a" multiple hidden>
+      <input id="file-replace" type="file" accept="audio/*,.wav,.flac,.mp3,.ogg,.m4a" hidden>
+    </section>
+
+    <!-- Performance -->
+    <section id="screen-perform" class="screen" hidden>
+      <div class="transport">
+        <button id="perform-back" class="icon" aria-label="Back">&#8592;</button>
+        <div id="perform-title" class="perform-title"></div>
+        <button id="all-off" data-i18n="allOff">All off</button>
+        <button id="play-stop" class="play">Play</button>
+        <div class="clock">
+          <span id="counter" class="counter">1.1</span>
+          <span id="beat-dots" class="beat-dots"></span>
+        </div>
+      </div>
+      <div id="warnings"></div>
+      <p id="empty-scheme" class="muted" data-i18n="emptyScheme" hidden></p>
+      <div id="pad-grid" class="pad-grid"></div>
+      <div id="loading" class="overlay" hidden><div class="spinner"></div><span data-i18n="loading">Loading sounds…</span></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
